@@ -47,3 +47,6 @@ Model contracts:
 Geometry uses a unit-edge regular tetrahedron and barycentric containment with a 1e-8 tolerance. Degenerate/nonfinite input fails closed. Each input and its toy blended output are checked independently; rejected/inhibited commands are null. This only tests geometric membership, not dynamic safety or controlled invariance. Ternary encoding is separate from actuation and energy estimates. No QEC, independent TMR, silicon recovery, H200 identity, FPGA timing, or certification is claimed.
 
 Verification: npm run build checks both new modules and runs energy-unit, accounting, bounds, zero-power, throughput-penalty, thermal-separation, geometry, mixed-batch and asset-link tests in addition to existing packet/reflex tests. Browser rendering and live Render deployment must be checked separately.
+
+## H200 presentation focus
+The lab is labeled as an H200 fleet planning scenario, not execution on H200. Default 500 W and token throughput are illustrative assumptions, not vendor specifications. No CUDA benchmark, NVIDIA endorsement, measured savings, or charge-recovery modification is implied. The custom-silicon scenario remains explicitly separate from conventional H200 hardware.
