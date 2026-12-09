@@ -1,0 +1,9 @@
+{
+  "name": "qhub-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node --check public/app.js && node --check public/core.js && node --test"
+  }
+}
