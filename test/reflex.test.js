@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {reflex} from '../public/reflex-core.js';
+test('reflex: normal median and hold; inputs not mutated',()=>{const v=[51,49,50];assert.equal(reflex(v).median,50);assert.equal(reflex(v).command,0);assert.deepEqual(v,[51,49,50]);});
+test('reflex: low requests increase, high requests decrease',()=>{assert.equal(reflex([29,30,31]).command,1);assert.equal(reflex([69,70,71]).command,-1);});
+test('reflex: both band boundaries hold',()=>{for(const x of [45,55])assert.equal(reflex([x,x,x]).command,0);});
+test('reflex: one high or low extreme does not reverse direction',()=>{assert.equal(reflex([29,30,100]).command,1);assert.equal(reflex([69,70,0]).command,-1);assert.deepEqual(reflex([49,50,100]).outliers,[2]);});
+test('reflex: pair tolerance includes 5, excludes larger gaps',()=>{assert.equal(reflex([10,15,90]).valid,true);assert.equal(reflex([10,16,90]).command,null);});
+test('reflex: bad input inhibits rather than holds',()=>{for(const v of [[],[1,2],[1,2,3,4],[1,2,NaN],[1,2,Infinity],[1,2,-1],[1,2,101],[1,2,'50'],null]){assert.equal(reflex(v).valid,false);assert.equal(reflex(v).command,null);}});
+test('reflex: two faulty agreeing readings can fool median (documented limitation)',()=>{assert.equal(reflex([50,90,91]).command,-1);});

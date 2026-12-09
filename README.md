@@ -23,3 +23,8 @@ Hashes are real SHA-256; readings and peer availability are fictional. Baseline 
 
 ## Contribution boundaries
 Keep this demo static and synthetic. Do not add credentials or customer information. Run npm run build before changes are committed. Reference artwork stays outside public/ and under ignored private-reference/; the demo uses original HTML/CSS, not copied image assets. No third-party license or ownership rights are asserted.
+
+## Reflex controller concept panel
+Three inputs represent the same fictional quantity (0–100). The median drives a toy response: below 45 → +1 increase; above 55 → −1 decrease; otherwise 0 hold. At least one pair must be within 5 units; invalid readings or lack of agreement inhibits output, represented by null rather than a hold command.
+
+Try low/high presets, inject an extreme C reading, try no agreement, and reset. Packet and reflex controls are independent. There is no simulated physical plant or feedback convergence claim. Two agreeing faulty sensors can fool the rule. This is not FPGA implementation, an energy recovery demonstration, a Lyapunov proof, or safety-certified control. No dependencies, storage, or backend were added.
